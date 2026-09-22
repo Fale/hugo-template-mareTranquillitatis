@@ -11,6 +11,32 @@ document.addEventListener('DOMContentLoaded', function () {
         return d.innerHTML;
     }
 
+    function safeUrl(url) {
+        return /^(https?:\/\/)/i.test(url || '') ? url : '';
+    }
+
+    function sanitizeContent(html) {
+        var allowed = ['A', 'BLOCKQUOTE', 'BR', 'CODE', 'DEL', 'EM', 'LI', 'OL', 'P', 'PRE', 'S', 'SPAN', 'STRONG', 'UL'];
+        var wrapper = document.createElement('div');
+        wrapper.innerHTML = html || '';
+        wrapper.querySelectorAll('*').forEach(function (element) {
+            if (allowed.indexOf(element.tagName) === -1) {
+                element.replaceWith(document.createTextNode(element.textContent));
+                return;
+            }
+            Array.from(element.attributes).forEach(function (attribute) {
+                if (element.tagName === 'A' && attribute.name === 'href' && safeUrl(attribute.value)) { return; }
+                element.removeAttribute(attribute.name);
+            });
+            if (element.tagName === 'A') {
+                element.href = safeUrl(element.getAttribute('href'));
+                element.target = '_blank';
+                element.rel = 'noopener noreferrer nofollow';
+            }
+        });
+        return wrapper.innerHTML;
+    }
+
     function showLegacy() {
         if (legacy) { legacy.hidden = false; }
     }
@@ -34,7 +60,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (token) { headers['Authorization'] = 'Bearer ' + token; }
 
         fetch(instanceUrl + '/api/v1/statuses/' + statusId + '/context', { headers: headers })
-            .then(function (response) { return response.json(); })
+            .then(function (response) {
+                if (!response.ok) { throw new Error('Unable to load comments'); }
+                return response.json();
+            })
             .then(function (data) {
                 btn.remove();
                 showLegacy();
@@ -53,14 +82,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     card.className = 'card fediverse-comment';
                     card.innerHTML =
                         '<div class="fediverse-header">' +
-                            '<img class="fediverse-avatar" src="' + esc(reply.account.avatar) + '" alt="" width="48" height="48">' +
+                            '<img class="fediverse-avatar" src="' + esc(safeUrl(reply.account.avatar)) + '" alt="" width="48" height="48">' +
                             '<div class="fediverse-meta">' +
-                                '<strong><a href="' + esc(reply.account.url) + '">' + esc(reply.account.display_name || reply.account.username) + '</a></strong>' +
+                            '<strong><a href="' + esc(safeUrl(reply.account.url)) + '">' + esc(reply.account.display_name || reply.account.username) + '</a></strong>' +
                                 '<span class="fediverse-handle">' + handle + '</span>' +
                             '</div>' +
-                            '<a class="fediverse-date" href="' + esc(reply.url) + '">' + dateStr + '</a>' +
+                            '<a class="fediverse-date" href="' + esc(safeUrl(reply.url)) + '">' + dateStr + '</a>' +
                         '</div>' +
-                        '<div class="fediverse-content">' + reply.content + '</div>';
+                        '<div class="fediverse-content">' + sanitizeContent(reply.content) + '</div>';
                     container.appendChild(card);
                 });
             })

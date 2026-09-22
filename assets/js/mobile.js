@@ -1,9 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelector("#nav-toggler").addEventListener('click', function toggleNavigation() {
-        if (document.querySelector("header nav").style.display === 'block') {
-            document.querySelector("header nav").style.display = 'none';
-        } else {
-            document.querySelector("header nav").style.display = 'block';
-        }
+    var toggler = document.querySelector('#nav-toggler');
+    var navigation = document.querySelector('#site-navigation');
+
+    if (!toggler || !navigation) { return; }
+
+    toggler.addEventListener('click', function toggleNavigation() {
+        var expanded = toggler.getAttribute('aria-expanded') === 'true';
+        toggler.setAttribute('aria-expanded', String(!expanded));
+        document.querySelector('header').classList.toggle('nav-open', !expanded);
     });
 });

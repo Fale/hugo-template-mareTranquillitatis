@@ -1,9 +1,9 @@
 <article class="card">
-    {{ if .Params.Image }}<img class="cover" src="{{ .Params.Image }}" alt="" width="728px" height="350px">{{ end }}
-    <h1><a href="{{ substr .RelPermalink 0 -1 }}">{{ .Title }}</a></h1>
+    {{ if .Params.Image }}<img class="cover" src="{{ .Params.Image }}" alt="{{ .Title }}" width="728" height="350">{{ end }}
+    <h2><a href="{{ substr .RelPermalink 0 -1 }}">{{ .Title }}</a></h2>
     <p>
         <span class="fas fa-fw">&#xf017;</span> {{ $.Date.Format "January 2, 2006" }} {{ if .Params.location }} - <span class="fas">&#xf0ac;</span> {{ .Params.location.city }}, {{ .Params.location.country }}{{ end }}
     </p>
-    <p>{{ .Summary }}</p>
+    {{ .Summary }}
     <a class="button" href="{{ substr .RelPermalink 0 -1 }}">Read More <span class="fas">&#xf054;</span></a>
 </article>

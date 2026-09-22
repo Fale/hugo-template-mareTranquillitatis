@@ -33,7 +33,7 @@
                 "image": {{ .Site.Params.Author.image | absURL }},
                 "sameAs": [{{ range $c, $item := .Site.Params.Author.sameas }}{{if $c }}, {{ end}}{{ $item }}{{ end }}],
                 "jobTitle": {{ .Site.Params.Author.jobtitle }}
-                {{- with .Site.Params.Author.hasoccupation }}
+                {{- with .Site.Params.Author.hasOccupations }}
                 ,"hasOccupation": [
                 {{- range $c, $item := . }}
                     {{if $c }},{{ end}}{
@@ -93,7 +93,7 @@
                     "image": {{ .Site.Params.Author.image | absURL }},
                     "sameAs": [{{ range $c, $item := .Site.Params.Author.sameas }}{{ if $c }}, {{ end }}{{ $item }}{{ end }}],
                     "jobTitle": {{ .Site.Params.Author.jobtitle }}
-                    {{- with .Site.Params.Author.hasoccupation }}
+                {{- with .Site.Params.Author.hasOccupations }}
                     ,"hasOccupation": [
                     {{- range $c, $item := . }}
                         {{ if $c }},{{ end }}{
@@ -116,14 +116,15 @@
         {{ end }}
     </head>
     <body>
+        <a class="skip-link" href="#content">Skip to content</a>
         <header>
             <a id="brand" href="/">
-                {{ if .Site.Params.Avatar }}<img class="avatar" src="{{ .Site.Params.Avatar }}" alt="Avatar" width="30px" height="30px">{{ end }}
+                {{ if .Site.Params.Avatar }}<img class="avatar" src="{{ .Site.Params.Avatar }}" alt="Avatar" width="30" height="30">{{ end }}
                 {{ .Site.Title }}
             </a>
-            <span id="nav-toggler" class="fas fa-fw">&#xf0c9;</span>
+            <button id="nav-toggler" class="fas fa-fw" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation">&#xf0c9;</button>
             {{- if .Site.Menus.top }}
-            <nav>
+            <nav id="site-navigation">
                 {{- $prefix := $.RelPermalink -}}{{- if gt (len $prefix) 1 -}}{{- $prefix := substr $prefix 0 -1 -}}{{- end -}}
                 {{- range .Site.Menus.top }}
                 <a {{ if hasPrefix $prefix .URL }}class="active"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
@@ -131,7 +132,7 @@
             </nav>
             {{- end }}
         </header>
-        <main>
+        <main id="content">
             {{ block "main" . }}{{ end }}
         </main>
         <aside id="sidebar">
