@@ -72,6 +72,39 @@
 /* TextWhitespace */ .chroma .w { color: #444444 }
 
 @media (prefers-color-scheme: dark) {
-    /* Keep the generated syntax palette readable on a dark surface. */
-    .chroma { filter: invert(1) hue-rotate(180deg) }
+    /* Use a dedicated dark palette instead of inverting the whole block. */
+    .chroma { background-color: #1D2021 }
+    .chroma .err { color: #FF6B6B; background-color: #4A2525 }
+    .chroma .hl { background-color: #30363B }
+    .chroma .lnt, .chroma .ln { color: #8B949E }
+    .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn,
+    .chroma .kp, .chroma .kr, .chroma .o, .chroma .ow {
+        color: #FF7B72;
+    }
+    .chroma .kt, .chroma .nc { color: #FFA657 }
+    .chroma .na, .chroma .no, .chroma .nv, .chroma .vc,
+    .chroma .vg, .chroma .vi { color: #79C0FF }
+    .chroma .nb { color: #A5D6FF }
+    .chroma .bp, .chroma .nn { color: #B1BAC4 }
+    .chroma .nd { color: #D2A8FF }
+    .chroma .ni { color: #D2A8FF }
+    .chroma .ne, .chroma .nf, .chroma .nl { color: #D2A8FF }
+    .chroma .nt { color: #7EE787 }
+    .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc,
+    .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se,
+    .chroma .sh, .chroma .si, .chroma .sx, .chroma .s1 {
+        color: #A5D6FF;
+    }
+    .chroma .sr { color: #7EE787 }
+    .chroma .ss { color: #D2A8FF }
+    .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh,
+    .chroma .mi, .chroma .il, .chroma .mo { color: #79C0FF }
+    .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
+    .chroma .cs, .chroma .cp, .chroma .cpf { color: #8B949E }
+    .chroma .gd { color: #FFA198; background-color: #4A2525 }
+    .chroma .gi { color: #7EE787; background-color: #253B2A }
+    .chroma .ge { color: #E8E6E3 }
+    .chroma .gr, .chroma .gt { color: #FF7B72 }
+    .chroma .gh, .chroma .gp, .chroma .gu { color: #B1BAC4 }
+    .chroma .go, .chroma .w { color: #8B949E }
 }
