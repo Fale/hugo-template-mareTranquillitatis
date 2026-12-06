@@ -279,13 +279,11 @@ main article img.publication-cover {
 }
 
 main article h1 {
-    font-weight: 400;
     font-size: 2rem;
     margin: 0;
 }
 
 main article.card > h2 {
-    font-weight: 400;
     font-size: 2rem;
     margin: 0;
 }
@@ -390,7 +388,6 @@ aside#sidebar h1 {
     margin-top: 0;
     margin-bottom: 8px;
     font-size: 1.75rem;
-    font-weight: 400;
     text-transform: capitalize;
 }
 
