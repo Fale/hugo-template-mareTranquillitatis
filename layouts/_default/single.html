@@ -2,32 +2,32 @@
 <article class="card">
     {{ with partialCached "cover-image.html" . .Path }}<img class="cover" src="{{ . }}" alt="{{ $.Title }}" width="728" height="350">{{ end }}
     <h1>{{ .Title }}</h1>
-    <p>{{ if not .Date.IsZero }}<span class="fas fa-fw">&#xf017;</span> {{ $.Date.Format "January 2, 2006" }}{{ end }} {{ if .Params.location }} - <span class="fas">&#xf0ac;</span> {{ .Params.location.city }}, {{ .Params.location.country }}{{ end }}
+    <p>{{ if not .Date.IsZero }}<span class="fas fa-fw" aria-hidden="true">&#xf017;</span> {{ $.Date.Format "January 2, 2006" }}{{ end }} {{ if .Params.location }} - <span class="fas" aria-hidden="true">&#xf0ac;</span> {{ .Params.location.city }}, {{ .Params.location.country }}{{ end }}
     </p>
 
     {{ .Content }}
 
     {{ if .Params.categories }}
     <div class="section">
-        <span class="fas">&#xf07b;</span> {{ range $i, $e := sort .Params.categories }}{{if $i}}, {{end}}<a href="{{ $.Site.BaseURL}}categories/{{ $e | urlize }}" class="tag">{{ $e }}</a>{{ end }}
+        <span class="fas" aria-hidden="true">&#xf07b;</span> {{ range $i, $e := sort .Params.categories }}{{if $i}}, {{end}}<a href="{{ $.Site.BaseURL}}categories/{{ $e | urlize }}" class="tag">{{ $e }}</a>{{ end }}
     </div>
     {{ end }}
     {{ if .Params.tags }}
     <div class="section">
-        <span class="fas">&#xf02b;</span> {{ range $i, $e := sort .Params.tags }}{{if $i}}, {{end}}<a href="{{ $.Site.BaseURL}}tags/{{ $e | urlize }}" class="tag">{{ $e }}</a>{{ end }}
+        <span class="fas" aria-hidden="true">&#xf02b;</span> {{ range $i, $e := sort .Params.tags }}{{if $i}}, {{end}}<a href="{{ $.Site.BaseURL}}tags/{{ $e | urlize }}" class="tag">{{ $e }}</a>{{ end }}
     </div>
     {{ end }}
 
     <aside>
         <section id="share">
             <h2>Share</h2>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer.php?src=bm&u={{ substr .Permalink 0 -1 }}&t={{ .Title }}"><span class="fab fa-fw">&#xf082;</span><span class="visually-hidden">Share on Facebook</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url={{ substr .Permalink 0 -1 }}&text={{ .Title }}"><span class="fab fa-fw">&#xe61a;</span><span class="visually-hidden">Share on Twitter</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url={{ substr .Permalink 0 -1 }}"><span class="fab fa-fw">&#xf08c;</span><span class="visually-hidden">Share on LinkedIn</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/submit?url={{ substr .Permalink 0 -1 }}&title={{ .Title }}"><span class="fab fa-fw">&#xf1a2;</span><span class="visually-hidden">Share on Reddit</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/submitlink?u={{ substr .Permalink 0 -1 }}&t={{ .Title }}"><span class="fab fa-fw">&#xf3af;</span><span class="visually-hidden">Share on Hacker News</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="https://share.flipboard.com/bookmarklet/popout?v=2&url={{ substr .Permalink 0 -1 }}&title={{ .Title }}"><span class="fab fa-fw">&#xf44d;</span><span class="visually-hidden">Share on Flipboard</span></a>
-            <a target="_blank" rel="noopener noreferrer" href="mailto:?subject={{ .Title }} - {{ .Site.Title }}&body={{ substr .Permalink 0 -1 }}"><span class="fas fa-fw">&#xf199;</span><span class="visually-hidden">Share by email</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer.php?src=bm&u={{ substr .Permalink 0 -1 }}&t={{ .Title }}"><span class="fab fa-fw" aria-hidden="true">&#xf082;</span><span class="visually-hidden">Share on Facebook</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?url={{ substr .Permalink 0 -1 }}&text={{ .Title }}"><span class="fab fa-fw" aria-hidden="true">&#xe61a;</span><span class="visually-hidden">Share on Twitter</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url={{ substr .Permalink 0 -1 }}"><span class="fab fa-fw" aria-hidden="true">&#xf08c;</span><span class="visually-hidden">Share on LinkedIn</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/submit?url={{ substr .Permalink 0 -1 }}&title={{ .Title }}"><span class="fab fa-fw" aria-hidden="true">&#xf1a2;</span><span class="visually-hidden">Share on Reddit</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/submitlink?u={{ substr .Permalink 0 -1 }}&t={{ .Title }}"><span class="fab fa-fw" aria-hidden="true">&#xf3af;</span><span class="visually-hidden">Share on Hacker News</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="https://share.flipboard.com/bookmarklet/popout?v=2&url={{ substr .Permalink 0 -1 }}&title={{ .Title }}"><span class="fab fa-fw" aria-hidden="true">&#xf44d;</span><span class="visually-hidden">Share on Flipboard</span></a>
+            <a target="_blank" rel="noopener noreferrer" href="mailto:?subject={{ .Title }} - {{ .Site.Title }}&body={{ substr .Permalink 0 -1 }}"><span class="fas fa-fw" aria-hidden="true">&#xf199;</span><span class="visually-hidden">Share by email</span></a>
         </section>
 
         <section id="see-also">

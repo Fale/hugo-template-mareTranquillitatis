@@ -120,7 +120,7 @@
                 {{ if .Site.Params.Avatar }}<img class="avatar" src="{{ .Site.Params.Avatar }}" alt="Avatar" width="30" height="30">{{ end }}
                 {{ .Site.Title }}
             </a>
-            <button id="nav-toggler" class="fas fa-fw" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation">&#xf0c9;</button>
+            <button id="nav-toggler" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Toggle navigation"><span class="fas" aria-hidden="true">&#xf0c9;</span></button>
             {{- if .Site.Menus.top }}
             <nav id="site-navigation">
                 {{- $prefix := $.RelPermalink -}}{{- if gt (len $prefix) 1 -}}{{- $prefix := substr $prefix 0 -1 -}}{{- end -}}
