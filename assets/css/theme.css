@@ -293,7 +293,7 @@ main code {
 main pre {
     padding: 5px;
     overflow: auto;
-    background-color: var(--code-background) !important;
+    background-color: var(--code-background);
 }
 
 main pre code {

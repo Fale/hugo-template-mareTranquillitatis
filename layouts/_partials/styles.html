@@ -1,0 +1,16 @@
+{{- $highlightLight := css.ChromaStyles (dict
+  "mode" "light"
+  "targetPath" "css/highlight-light.css"
+) -}}
+{{- $highlightDark := css.ChromaStyles (dict
+  "mode" "dark"
+  "targetPath" "css/highlight-dark.css"
+) -}}
+{{- $opts := dict
+  "importContext" (slice $highlightLight $highlightDark)
+  "externals" (slice "/fonts/*")
+  "minify" true
+  "sourceMap" "none"
+-}}
+{{- $styles := resources.Get "css/main.css" | css.Build $opts -}}
+{{- return ($styles.Content | safe.CSS) -}}

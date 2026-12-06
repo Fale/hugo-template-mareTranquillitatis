@@ -1,8 +1,8 @@
 {{ define "main" }}
     <h1 class="visually-hidden">{{ .Site.Title }}</h1>
     {{ $paginator := .Paginate (where .Site.RegularPages "Type" "post") }}
-    {{ range $paginator.Pages }}
-    {{ .Render "li" }}
+    {{ range $index, $page := $paginator.Pages }}
+    {{ .Render "li" (dict "page" . "loading" (cond (eq $index 0) "eager" "lazy")) }}
     {{ end }}
     {{- if or (.Paginator.HasPrev) (.Paginator.HasNext) }}
     <div class="card">

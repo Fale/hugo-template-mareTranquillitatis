@@ -4,7 +4,7 @@ licenselink = "https://github.com/Fale/hugo-template-mareTranquillitatis/blob/ma
 description = "A minimal, performant and responsive theme for Hugo"
 tags = ["blog", "company", "light", "minimal", "mobile", "personal", "responsive", "seo", "syntax highlighting", "technical"]
 features = ["blog", "company", "light", "minimal", "mobile", "personal", "responsive", "seo", "syntax highlighting", "technical"]
-min_version = 0.48
+min_version = "0.171.1"
 
 [author]
     name = "Fabio Alessandro Locati"

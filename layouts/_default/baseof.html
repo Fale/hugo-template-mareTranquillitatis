@@ -12,9 +12,7 @@
         <link rel="canonical" href="{{ with .Params.CanonicalURL }}{{ . }}{{ else }}{{ substr .Permalink 0 -1 }}{{ end }}" />
         <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ "index.xml" | absURL }}">
         <style nonce="style">
-        {{ with resources.Get "css/theme.css" | minify }}{{ .Content | safe.CSS }}{{ end }}
-        {{ with resources.Get "css/syntax.css" | minify }}{{ .Content | safe.CSS }}{{ end }}
-        {{ with resources.Get "css/site.css" | minify }}{{ .Content | safe.CSS }}{{ end }}
+        {{ partialCached "styles.html" . }}
         </style>
         {{ template "_internal/twitter_cards.html" . }}
         {{ template "_internal/opengraph.html" . }}
@@ -61,10 +59,10 @@
                 "datePublished": {{ .PublishDate.Format "2006-01-02T15:04:05-07:00" }},
                 "dateModified": {{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }},
                 "name": {{ .Title }},
-                "headline": {{ .Params.title }},
+                "headline": {{ .Title }},
                 "abstract": {{ .Summary }},
                 "url": {{ substr .Permalink 0 -1 }},
-                "image": {{ .Params.Image | absURL }},
+                "image": {{ partialCached "cover-image.html" . .Path | absURL }},
                 "inLanguage": {{ .Site.Language.Locale }},
                 "copyrightHolder": {{ .Site.Params.Author.name }},
                 "copyrightYear": {{ .Date.Format "2006" }},

@@ -1,0 +1,20 @@
+{{- $url := .Params.image | default "" -}}
+{{- if and (eq .Type "post") (hasPrefix $url "/img/posts/") -}}
+  {{- $page := . -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $url) -}}
+    {{- $description := printf "Cover image for %s" $page.Title -}}
+    {{- with or $page.Params.image_source $page.Params.image_src -}}
+      {{- $description = printf "%s. Source: %s" $description . -}}
+    {{- end -}}
+    {{- $metadata := dict
+      "title" $page.Title
+      "description" ($page.Params.image_description | default $description)
+      "creator" ($page.Params.image_creator | default "")
+      "copyright" ($page.Params.image_copyright | default "")
+    -}}
+    {{- with .Filter (images.Meta $metadata) -}}
+      {{- $url = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

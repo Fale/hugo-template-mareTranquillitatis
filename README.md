@@ -1,5 +1,6 @@
-# Minimal
+# Mare Tranquillitatis
 Personal blog theme powered by [Hugo](https://gohugo.io).
+The minimum Hugo version is 0.171.1.
 
 ## Installation
 You can install the theme either as a clone or submodule.
